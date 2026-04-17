@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missing You — Reunion Counter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff9fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #1a0f14; color: #f5e6ec; }
+    }
+
+    .mc-wrap {
+      max-width: 520px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      padding: 2rem 1rem 2rem;
+    }
+
+    .mc-hearts {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .mc-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 14px;
+      opacity: 0;
+      animation: floatHeart linear infinite;
+      color: #D4537E;
+      user-select: none;
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.55; }
+      90%  { opacity: 0.25; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    .mc-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #D4537E;
+      font-weight: 500;
+      z-index: 1;
+    }
+
+    .mc-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      font-style: italic;
+      color: #2c1a22;
+      text-align: center;
+      line-height: 1.35;
+      z-index: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-title { color: #f0dce7; }
+    }
+
+    .mc-until {
+      font-size: 13px;
+      color: #8a6070;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .mc-until span { font-weight: 600; color: #D4537E; }
+
+    .mc-timer {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .mc-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 72px;
+    }
+
+    .mc-digit {
+      background: #fff;
+      border: 1px solid #f0c0d0;
+      border-radius: 14px;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 500;
+      color: #2c1a22;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, border-color 0.15s, color 0.15s;
+      box-shadow: 0 2px 12px rgba(212, 83, 126, 0.08);
+    }
+
+    .mc-digit::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(212, 83, 126, 0.1);
+    }
+
+    .mc-digit.pulse {
+      transform: scale(1.08);
+      border-color: #D4537E;
+      color: #D4537E;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-digit { background: #2a1520; border-color: #6b3050; color: #f0dce7; box-shadow: 0 2px 12px rgba(212,83,126,0.15); }
+    }
+
+    .mc-unit-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b0788e;
+      font-weight: 500;
+    }
+
+    .mc-sep {
+      font-size: 28px;
+      font-weight: 300;
+      color: #D4537E;
+      padding-top: 18px;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .mc-quote-wrap {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #f0c0d0;
+      padding: 1.4rem 1.75rem;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 120px;
+      box-shadow: 0 4px 20px rgba(212, 83, 126, 0.08);
+      z-index: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-quote-wrap { background: #2a1520; border-color: #6b3050; }
+    }
+
+    .mc-quote-icon {
+      font-size: 26px;
+      color: #D4537E;
+      line-height: 1;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      opacity: 0.6;
+    }
+
+    .mc-quote-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #2c1a22;
+      line-height: 1.65;
+      transition: opacity 0.5s;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-quote-text { color: #f0dce7; }
+    }
+
+    .mc-quote-author {
+      font-size: 12px;
+      color: #b0788e;
+      letter-spacing: 0.06em;
+      transition: opacity 0.5s;
+    }
+
+    .mc-quote-text.fade,
+    .mc-quote-author.fade { opacity: 0; }
+
+    .mc-dots {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .mc-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #f0c0d0;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .mc-dot.active {
+      background: #D4537E;
+      transform: scale(1.35);
+    }
+
+    .mc-customize {
+      max-width: 460px;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .mc-customize-toggle {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #f0c0d0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #8a6070;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+    }
+
+    .mc-customize-toggle:hover { background: #fff5f8; }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-customize-toggle { border-color: #6b3050; color: #c0899a; }
+      .mc-customize-toggle:hover { background: #2a1520; }
+    }
+
+    .mc-customize-panel {
+      background: #fff;
+      border: 1px solid #f0c0d0;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(212, 83, 126, 0.08);
+    }
+
+    .mc-customize-panel.open { display: flex; }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-customize-panel { background: #2a1520; border-color: #6b3050; }
+    }
+
+    .mc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mc-field label {
+      font-size: 12px;
+      color: #8a6070;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mc-field input {
+      width: 100%;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #f0c0d0;
+      padding: 9px 12px;
+      background: #fff9fb;
+      color: #2c1a22;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .mc-field input:focus { border-color: #D4537E; }
+
+    @media (prefers-color-scheme: dark) {
+      .mc-field input { background: #1a0f14; border-color: #6b3050; color: #f0dce7; }
+    }
+
+    .mc-save-btn {
+      background: #D4537E;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: opacity 0.15s, transform 0.1s;
+      letter-spacing: 0.04em;
+    }
+
+    .mc-save-btn:hover { opacity: 0.88; transform: scale(1.02); }
+    .mc-save-btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <div class="mc-hearts" id="heartsContainer"></div>
+
+  <div class="mc-wrap">
+
+    <div class="mc-label">missing you</div>
+
+    <div class="mc-title" id="mainTitle">
+      Every second without you<br>is a second too long
+    </div>
+
+    <div class="mc-until">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <circle cx="7" cy="7" r="6" stroke="#D4537E" stroke-width="1"/>
+        <path d="M7 4v3.5l2 2" stroke="#D4537E" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      Reunion in <span id="untilText">calculating…</span>
+    </div>
+
+    <div class="mc-timer">
+      <div class="mc-unit">
+        <div class="mc-digit" id="dD">00</div>
+        <div class="mc-unit-label">days</div>
+      </div>
+      <div class="mc-sep">:</div>
+      <div class="mc-unit">
+        <div class="mc-digit" id="dH">00</div>
+        <div class="mc-unit-label">hours</div>
+      </div>
+      <div class="mc-sep">:</div>
+      <div class="mc-unit">
+        <div class="mc-digit" id="dM">00</div>
+        <div class="mc-unit-label">mins</div>
+      </div>
+      <div class="mc-sep">:</div>
+      <div class="mc-unit">
+        <div class="mc-digit" id="dS">00</div>
+        <div class="mc-unit-label">secs</div>
+      </div>
+    </div>
+
+    <div class="mc-quote-wrap">
+      <div class="mc-quote-icon">"</div>
+      <div class="mc-quote-text" id="quoteText"></div>
+      <div class="mc-quote-author" id="quoteAuthor"></div>
+    </div>
+
+    <div class="mc-dots" id="dots"></div>
+
+    <div class="mc-customize">
+      <button class="mc-customize-toggle" onclick="toggleCustomize()">
+        <span>Customize reunion time</span>
+        <span id="toggleArrow">▾</span>
+      </button>
+      <div class="mc-customize-panel" id="customPanel">
+        <div class="mc-field">
+          <label>Reunion date &amp; time</label>
+          <input type="datetime-local" id="customTime" />
+        </div>
+        <div class="mc-field">
+          <label>Page title (optional)</label>
+          <input type="text" id="customName" placeholder="e.g. Waiting for my love" maxlength="60" />
+        </div>
+        <button class="mc-save-btn" onclick="saveCustom()">Save ♥</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const QUOTES = [
+      { text: "I exist in two places — here, and where you are.", author: "— Margaret Atwood" },
+      { text: "The pain of parting is nothing to the joy of meeting again.", author: "— Charles Dickens" },
+      { text: "Distance means so little when someone means so much.", author: "— Tom McNeal" },
+      { text: "In your arms is right where I want to be.", author: "— Lang Leav" },
+      { text: "Every moment I'm not with you is a moment I spend missing you.", author: "" },
+      { text: "The longest mile is the last mile home.", author: "— Ralph Waldo Emerson" },
+      { text: "I carry your heart with me. I carry it in my heart.", author: "— E.E. Cummings" },
+      { text: "Absence sharpens love, presence strengthens it.", author: "— Thomas Fuller" },
+      { text: "No matter where I am, my heart is with you.", author: "" },
+      { text: "Someday someone will walk into your life and make you realize why it never worked out with anyone else.", author: "" },
+    ];
+
+    // ── Change this to your reunion date/time ──────────────────────────────
+    let targetDate = new Date('2026-04-19T13:00:00');
+    // ──────────────────────────────────────────────────────────────────────
+
+    let quoteIdx = 0;
+    let quoteTimer = null;
+    let panelOpen = false;
+
+    function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+    function updateTimer() {
+      const now  = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        ['dD','dH','dM','dS'].forEach(id => document.getElementById(id).textContent = '00');
+        document.getElementById('untilText').textContent = 'right now!';
+        document.getElementById('mainTitle').textContent = 'You are together ♥';
+        return;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      const hrs  = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      setDigit('dD', pad(days));
+      setDigit('dH', pad(hrs));
+      setDigit('dM', pad(mins));
+      setDigit('dS', pad(secs), true);
+
+      const parts = [];
+      if (days > 0) parts.push(days + (days === 1 ? ' day' : ' days'));
+      if (hrs > 0)  parts.push(hrs  + (hrs  === 1 ? ' hour' : ' hours'));
+      if (mins > 0) parts.push(mins + (mins === 1 ? ' min' : ' mins'));
+      document.getElementById('untilText').textContent = parts.join(', ') || 'seconds';
+    }
+
+    function setDigit(id, val, pulse) {
+      const el = document.getElementById(id);
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (pulse) {
+          el.classList.add('pulse');
+          setTimeout(() => el.classList.remove('pulse'), 300);
+        }
+      }
+    }
+
+    function showQuote(idx) {
+      const qt = document.getElementById('quoteText');
+      const qa = document.getElementById('quoteAuthor');
+      qt.classList.add('fade');
+      qa.classList.add('fade');
+      setTimeout(() => {
+        qt.textContent = QUOTES[idx].text;
+        qa.textContent = QUOTES[idx].author;
+        qt.classList.remove('fade');
+        qa.classList.remove('fade');
+        updateDots(idx);
+      }, 500);
+    }
+
+    function updateDots(active) {
+      document.querySelectorAll('.mc-dot').forEach((d, i) => {
+        d.className = 'mc-dot' + (i === active ? ' active' : '');
+      });
+    }
+
+    function buildDots() {
+      const cont = document.getElementById('dots');
+      cont.innerHTML = '';
+      QUOTES.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'mc-dot' + (i === 0 ? ' active' : '');
+        d.onclick = () => { quoteIdx = i; showQuote(i); resetQuoteTimer(); };
+        cont.appendChild(d);
+      });
+    }
+
+    function resetQuoteTimer() {
+      clearInterval(quoteTimer);
+      quoteTimer = setInterval(() => {
+        quoteIdx = (quoteIdx + 1) % QUOTES.length;
+        showQuote(quoteIdx);
+      }, 6000);
+    }
+
+    function spawnHeart() {
+      const c = document.getElementById('heartsContainer');
+      const h = document.createElement('div');
+      h.className = 'mc-heart';
+      h.textContent = Math.random() < 0.5 ? '♥' : '♡';
+      h.style.left = (Math.random() * 94) + '%';
+      h.style.fontSize = (10 + Math.random() * 12) + 'px';
+      h.style.animationDuration = (8 + Math.random() * 8) + 's';
+      h.style.animationDelay = '0s';
+      h.style.opacity = 0;
+      c.appendChild(h);
+      setTimeout(() => { if (h.parentNode) h.remove(); }, 18000);
+    }
+
+    function toggleCustomize() {
+      panelOpen = !panelOpen;
+      document.getElementById('customPanel').className = 'mc-customize-panel' + (panelOpen ? ' open' : '');
+      document.getElementById('toggleArrow').textContent = panelOpen ? '▴' : '▾';
+    }
+
+    function saveCustom() {
+      const v = document.getElementById('customTime').value;
+      const n = document.getElementById('customName').value.trim();
+      if (v) {
+        targetDate = new Date(v);
+        updateTimer();
+      }
+      if (n) {
+        document.getElementById('mainTitle').textContent = n;
+        document.title = n + ' — Missing You';
+      }
+      toggleCustomize();
+    }
+
+    function initCustomInput() {
+      const p2 = n => String(n).padStart(2, '0');
+      const d = targetDate;
+      document.getElementById('customTime').value =
+        d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) +
+        'T' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    }
+
+    buildDots();
+    showQuote(0);
+    resetQuoteTimer();
+    initCustomInput();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    for (let i = 0; i < 16; i++) {
+      setTimeout(spawnHeart, i * 600);
+    }
+    setInterval(spawnHeart, 2000);
+  </script>
+</body>
+</html>
