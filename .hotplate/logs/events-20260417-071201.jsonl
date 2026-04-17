@@ -29,3 +29,13 @@
 {"ts":"2026-04-17T07:28:20.595Z","session":"20260417-071201","kind":"http_request","data":{"method":"GET","path":"/","status":304,"duration_ms":0}}
 {"ts":"2026-04-17T07:28:20.600Z","session":"20260417-071201","kind":"ws_disconnect","data":{"client_id":"c5"}}
 {"ts":"2026-04-17T07:28:20.614Z","session":"20260417-071201","kind":"ws_connect","data":{"client_id":"c6","url":"http://localhost:5501/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-17T07:32:10.000Z","session":"20260417-071201","kind":"file_change","data":{"path":"index.html","ext":"html","change":"modify"}}
+{"ts":"2026-04-17T07:32:10.000Z","session":"20260417-071201","kind":"reload_trigger","data":{"path":"index.html","reload_type":"full"}}
+{"ts":"2026-04-17T07:32:10.019Z","session":"20260417-071201","kind":"http_request","data":{"method":"GET","path":"/","status":200,"duration_ms":0}}
+{"ts":"2026-04-17T07:32:10.025Z","session":"20260417-071201","kind":"ws_disconnect","data":{"client_id":"c6"}}
+{"ts":"2026-04-17T07:32:10.102Z","session":"20260417-071201","kind":"ws_connect","data":{"client_id":"c7","url":"http://localhost:5501/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-17T07:32:15.380Z","session":"20260417-071201","kind":"file_change","data":{"path":"index.html","ext":"html","change":"modify"}}
+{"ts":"2026-04-17T07:32:15.380Z","session":"20260417-071201","kind":"reload_trigger","data":{"path":"index.html","reload_type":"full"}}
+{"ts":"2026-04-17T07:32:15.389Z","session":"20260417-071201","kind":"http_request","data":{"method":"GET","path":"/","status":304,"duration_ms":0}}
+{"ts":"2026-04-17T07:32:15.394Z","session":"20260417-071201","kind":"ws_disconnect","data":{"client_id":"c7"}}
+{"ts":"2026-04-17T07:32:15.404Z","session":"20260417-071201","kind":"ws_connect","data":{"client_id":"c8","url":"http://localhost:5501/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
